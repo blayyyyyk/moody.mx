@@ -1,5 +1,14 @@
 # moody.mx
 
+## Poster edition frontend
+
+The site's frontend is the framework-free poster edition in `src/site/`, ported from the Chromatic Grain experiment.
+- **Rendering:** the app router (`src/app/page.tsx`, `src/app/projects/[slug]/page.tsx`) renders a skeleton plus `SiteBoot`, which imports `src/site/main.ts` or `src/site/post.ts` in the browser.
+- **Content:** server data comes from the existing fetchers through `src/lib/site-content.ts`.
+- **APIs:** the Spotify, MAL, README and photo-upload routes are unchanged.
+- **Older components:** the React components under `src/app/clientComponents` and `serverComponents` that the new frontend does not use remain until they are cleaned up separately.
+- **Telemetry:** refresh the MarI/O Kart chart data with `node scripts/extract-kart-telemetry.mjs [runsDir]`.
+
 ## Design and documentation
 
 In-page scrolling lists (Music, Manga/Anime, Projects) must hand scrolling back to the page at their top and bottom, so do not give them `overscroll-behavior: contain`. Only drawers and dialogs contain overscroll.
