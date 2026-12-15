@@ -2,40 +2,11 @@ import "reactflow/dist/style.css";
 import { Program } from "../../lib/types";
 import TimelineClient from "../clientComponents/timelineEvent";
 import Heading from "../clientComponents/heading";
+import { getSheetFields, getSheetsData, reshapeSheet } from "@/lib/sheets";
 
-const sheetsId = process.env.NEXT_PUBLIC_SHARED_SHEETS_ID; // Retrieve the folder ID from the query parameter
-const apiKey = process.env.NEXT_PUBLIC_GCP_API_KEY; // Use your environment variable for the Google API key
+export { getSheetFields, getSheetsData, reshapeSheet };
+
 const programColumnName = "Program Name";
-
-export async function getSheetsData(table: string, range: string) {
-    if (!sheetsId || !apiKey) return [];
-    try {
-        // Google Drive API endpoint to list files within a folder
-        const endpoint = `https://sheets.googleapis.com/v4/spreadsheets/${sheetsId}/values/${table}!${range}?key=${apiKey}`;
-
-        const response = await fetch(endpoint, { next: { revalidate: 60 } });
-
-        if (!response.ok) return [];
-        let data = await response.json().then((data) => data.values ?? []);
-
-        // Return the list of files in JSON format
-        return data;
-    } catch (error) {
-        throw error;
-    }
-}
-
-export async function getSheetFields(table: string) {
-    return getSheetsData(table, "1:1").then((v) => v[0] ?? []);
-}
-
-export function reshapeSheet(fieldData: any[][], fields: string[]) {
-    return fieldData.map((row: any[]) => {
-        return Object.fromEntries(
-            row.map((field: any, index: number) => [fields[index], field]),
-        );
-    });
-}
 
 export default async function Timeline() {
     const [courseFields, courseRows, programFields, programRows] = await Promise.all([
