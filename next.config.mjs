@@ -20,6 +20,13 @@ const nextConfig = {
             hostname: 'www.googleapis.com',
             port: '',
             pathname: '/**'
+          },
+          {
+            // Google's resized copies of Drive photos, fetched by the image optimizer for the gallery
+            protocol: 'https',
+            hostname: 'lh3.googleusercontent.com',
+            port: '',
+            pathname: '/**'
           }
         ],
       },
