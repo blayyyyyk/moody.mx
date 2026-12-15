@@ -1,0 +1,10 @@
+/* moody.mx — poster-book edition. Base tokens and chrome, shared controls and drawers, then the
+   section posters. */
+@import './styles/base.css';
+@import './styles/ui.css';
+@import './styles/posters.css';
+@import './styles/features.css';
+
+.book a {
+  color: inherit;
+}
